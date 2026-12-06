@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Campus Lost &amp; Found</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDF0F8;--surf:#fff;--ink:#16213E;--mute:#5B6584;--line:#D6DBEB;--brand:#3040E8;--on:#fff;--lost:#FFB020;--lostink:#3A2600;--found:#17A673;--bad:#D1344A;--soft:#E4E8F7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10152B;--surf:#1A2140;--ink:#EAEEFF;--mute:#9BA6CF;--line:#2D3768;--brand:#7B88FF;--on:#10152B;--soft:#232C56;--bad:#FF7A8E}}
+:root[data-theme="dark"]{--bg:#10152B;--surf:#1A2140;--ink:#EAEEFF;--mute:#9BA6CF;--line:#2D3768;--brand:#7B88FF;--on:#10152B;--soft:#232C56;--bad:#FF7A8E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:9px;font:800 19px 'Bricolage Grotesque',sans-serif;margin-right:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+.nv{background:none;border:0;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:500;color:var(--mute)}
+.nv.on{background:var(--ink);color:var(--bg)}
+.btn{background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.bad{background:var(--bad);color:#fff}.btn.sm{padding:6px 12px;font-size:14px;border-radius:9px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.hero{display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding:44px 0 22px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-.02em;max-width:640px}
+.lead{color:var(--mute);max-width:520px;margin:12px 0 0}
+.stats{display:flex;gap:10px}
+.stat{background:var(--surf);border:1.5px solid var(--line);border-radius:16px;padding:12px 18px;min-width:116px}
+.stat b{display:block;font:800 32px 'Bricolage Grotesque',sans-serif}.stat span{color:var(--mute);font-size:14px}
+.filters{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;margin:10px 0 22px}
+.filters input,.filters select,.f input,.f select,.f textarea{width:100%;background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;padding-bottom:50px}
+.tag{position:relative;background:var(--surf);border:1.5px solid var(--line);border-radius:20px 20px 14px 14px;padding:36px 16px 16px;cursor:pointer;text-align:left;display:block;width:100%;transition:transform .15s}
+.tag:hover{transform:translateY(-3px) rotate(-.5deg)}
+.tag.lost{border-top:7px solid var(--lost)}.tag.found{border-top:7px solid var(--found)}
+.hole{position:absolute;top:11px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--bg);border:1.5px solid var(--line)}
+.tag h3{font-size:20px;margin:8px 0 4px}.meta{color:var(--mute);font-size:14px;margin:0 0 8px}.desc{margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kind{font-weight:600;font-size:13px;padding:2px 10px;border-radius:999px}
+.kind.lost{background:var(--lost);color:var(--lostink)}.kind.found{background:var(--found);color:#fff}
+.chip{font-size:13px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);color:var(--mute)}
+.chip.Claimed,.chip.Returned,.chip.Approved{border-color:var(--found);color:var(--found)}.chip.Under\ Review,.chip.Pending{border-color:var(--lost);color:var(--ink);background:var(--soft)}.chip.Rejected{border-color:var(--bad);color:var(--bad)}
+.card{background:var(--surf);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px}
+.f{display:grid;gap:14px;max-width:640px}.f label{display:grid;gap:5px;font-weight:600;font-size:15px}.f small{font-weight:400;color:var(--mute)}
+.seg{display:flex;gap:8px}.seg label{flex:1;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--surf);font-weight:600}
+.seg input:checked+span.l{background:var(--lost);color:var(--lostink);border-color:var(--lost)}.seg input:checked+span.fd{background:var(--found);color:#fff;border-color:var(--found)}
+.seg input:focus-visible+span{outline:3px solid var(--brand)}
+.err{color:var(--bad);font-weight:500;min-height:1.4em;margin:0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px}th,td{text-align:left;padding:10px 8px;border-bottom:1.5px solid var(--line);vertical-align:top;font-size:15px}th{color:var(--mute);font-weight:600}
+dialog{border:0;border-radius:22px;padding:0;width:min(580px,calc(100% - 28px));background:var(--surf);color:var(--ink);max-height:90vh}
+dialog::backdrop{background:rgba(10,14,40,.55)}.dlg{padding:24px}.dlg h2{font-size:26px;margin:10px 0 6px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0;color:var(--mute)}.facts b{color:var(--ink);font-weight:600}
+.lock{background:var(--soft);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}.tl li{font-size:14px;color:var(--mute);margin:4px 0}
+.mt{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:12px;padding:8px 12px;margin-top:8px;cursor:pointer;width:100%;border:0;text-align:left}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.on{opacity:1}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;grid-column:1/-1}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.stats{width:100%}.stat{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l9 5v13a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7z" fill="#FFB020"/><circle cx="13" cy="9" r="2.2" fill="#16213E"/><path d="M8 17h10" stroke="#16213E" stroke-width="2" stroke-linecap="round"/></svg>Campus Lost &amp; Found</div>
+<nav id="nav"></nav><div id="who"></div></div></header>
+<main class="wrap" id="app"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+const K="clf-v1",CATS=["Electronics","Books & notes","ID & cards","Keys","Bags","Clothing","Bottles & lunch","Other"],AREAS=["Library","Main canteen","Block A","Block B","Sports ground","Auditorium","Bus bay"],ST=["Open","Under Review","Claimed","Returned"];
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=()=>new Date().toISOString(),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+const fmt=d=>new Date(d.length>10?d:d+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+function seed(){const it=(id,type,title,cat,area,d,desc,hid,st="Open")=>({id,type,title,cat,area,date:ago(d),desc,hid,status:st,flag:false,owner:"seed",history:[{s:"Open",t:now()}].concat(st==="Open"?[]:[{s:st,t:now()}])});
+return{items:[it(1,"found","Navy blue backpack","Bags","Library",1,"Left on a reading hall table. Zipped pouch on the front.","Black laptop charger and a green notebook inside."),
+it(2,"lost","Silver water bottle","Bottles & lunch","Main canteen",2,"Steel bottle with a dented base, lost at lunch.","Sticker of a mountain on the lid."),
+it(3,"found","Scientific calculator","Electronics","Block A",3,"Casio calculator found in a classroom after the afternoon session.","Initials scratched inside battery cover.","Under Review"),
+it(4,"found","Bunch of three keys","Keys","Bus bay",4,"Keys on a red ring found near the bus bay.","Blue plastic tag with number 14."),
+it(5,"lost","Student ID card","ID & cards","Sports ground",1,"ID card lost after the evening practice.","Department printed in green."),
+it(6,"found","Grey hoodie","Clothing","Auditorium",5,"Hoodie left on the back row after the seminar.","Name tag sewn into the collar.","Returned"),
+it(7,"lost","Data structures textbook","Books & notes","Block B",2,"Hardcover book, highlighted pages in chapter 4.","Library stamp on page 12."),
+it(8,"found","Wireless earbuds case","Electronics","Library",0,"White earbuds case found on the study floor.","Left earbud is missing.")],
+claims:[{id:1,item:3,by:"Ananya (Student)",details:"My calculator has my roll number carved under the battery cover.",status:"Pending",t:now()}],user:null,next:30}}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}if(!S||!S.items)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const V={view:"browse"};let tm;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),2800)};
+const isAdmin=()=>S.user&&S.user.role==="Admin",uname=()=>S.user.name+" ("+S.user.role+")";
+const byId=id=>S.items.find(i=>i.id==id),setSt=(i,s)=>{if(i.status!==s){i.status=s;i.history.push({s,t:now()})}};
+const canSee=i=>S.user&&(isAdmin()||i.owner===S.user.name||S.claims.some(c=>c.item===i.id&&c.status==="Approved"&&c.by===uname()));
+const opts=(a,all)=>(all?`<option value="">${all}</option>`:"")+a.map(x=>`<option>${x}</option>`).join("");
+function chrome(){const tabs=[["browse","Browse"],["report","Report an item"],["mine","My activity"],["admin","Admin"]];
+$("#nav").innerHTML=tabs.map(t=>`<button class="nv ${V.view===t[0]?"on":""}" data-act="nav" data-v="${t[0]}">${t[1]}</button>`).join("");
+$("#who").innerHTML=S.user?`<span class="chip">${esc(S.user.name)} · ${S.user.role}</span> <button class="btn ghost sm" data-act="out">Sign out</button>`:`<button class="btn sm" data-act="in">Sign in</button>`}
+function render(){chrome();({browse,report,mine,admin})[V.view]();window.scrollTo(0,0)}
+function card(i){return`<button class="tag ${i.type}" data-act="open" data-id="${i.id}"><span class="hole"></span><div class="row"><span class="kind ${i.type}">${i.type==="lost"?"Lost":"Found"}</span><span class="chip ${i.status}">${i.status}</span></div><h3>${esc(i.title)}</h3><p class="meta">${esc(i.cat)} · ${esc(i.area)} · ${fmt(i.date)}</p><p class="desc">${esc(i.desc)}</p></button>`}
+function browse(){const o=S.items.filter(i=>i.status==="Open"||i.status==="Under Review").length,r=S.items.filter(i=>i.status==="Returned").length;
+$("#app").innerHTML=`<section class="hero"><div><h1>Lost it on campus? Look here first.</h1><p class="lead">Every lost and found report lives in one place. Search, spot a match, and send a claim. Private details stay hidden until the admin verifies you.</p></div><div class="stats"><div class="stat"><b>${o}</b><span>waiting for owners</span></div><div class="stat"><b>${r}</b><span>returned</span></div></div></section>
+<div class="filters"><input id="q" type="search" placeholder="Search item, place or category" aria-label="Search"><select id="ft" aria-label="Type"><option value="">Lost &amp; found</option><option value="lost">Lost</option><option value="found">Found</option></select><select id="fc" aria-label="Category">${opts(CATS,"All categories")}</select><select id="fa" aria-label="Area">${opts(AREAS,"All areas")}</select><select id="fs" aria-label="Status">${opts(ST,"Any status")}</select></div><div class="grid" id="grid"></div>`;grid()}
+function grid(){const q=($("#q").value||"").toLowerCase().split(/\s+/).filter(Boolean),t=$("#ft").value,c=$("#fc").value,a=$("#fa").value,s=$("#fs").value;
+const L=S.items.filter(i=>(!i.flag||isAdmin())&&(!t||i.type===t)&&(!c||i.cat===c)&&(!a||i.area===a)&&(!s||i.status===s)&&q.every(w=>(i.title+i.desc+i.cat+i.area).toLowerCase().includes(w))).sort((x,y)=>y.date.localeCompare(x.date)||y.id-x.id);
+$("#grid").innerHTML=L.length?L.map(card).join(""):`<p class="empty">No reports match. Try fewer words, or post this item yourself.</p>`}
+function report(pre){pre=pre||{};$("#app").innerHTML=`<h2 style="font-size:34px;margin:34px 0 18px">Report an item</h2><div class="card f"><div class="seg" role="radiogroup" aria-label="Report type"><label><input type="radio" name="ty" value="lost" ${pre.type!=="found"?"checked":""}><span class="l">I lost something</span></label><label><input type="radio" name="ty" value="found" ${pre.type==="found"?"checked":""}><span class="fd">I found something</span></label></div>
+<label>What is it?<input id="rt" maxlength="60" placeholder="Black umbrella, ID card, keys…" value="${esc(pre.title||"")}"></label>
+<label>Category<select id="rc">${opts(CATS)}</select></label><label>Where?<select id="ra">${opts(AREAS)}</select></label>
+<label>Date<input id="rd" type="date" max="${ago(0)}" value="${ago(0)}"></label>
+<label>Public description<small>Shown to everyone. Keep it general.</small><textarea id="rx" rows="3" maxlength="200"></textarea></label>
+<label>Private identifying detail<small>Only the admin and the verified owner see this. Add marks, contents or serial clues.</small><textarea id="rh" rows="2" maxlength="200"></textarea></label>
+<p class="err" id="er"></p><div><button class="btn" data-act="submit">Post report</button></div></div>`}
+function mine(){if(!S.user)return gate("See your reports and claims");const me=S.user.name,R=S.items.filter(i=>i.owner===me),C=S.claims.filter(c=>c.by===uname());
+$("#app").innerHTML=`<h2 style="font-size:34px;margin:34px 0 18px">My activity</h2><h3 style="margin-bottom:12px">My reports</h3><div class="grid" style="padding-bottom:20px">${R.map(card).join("")||`<p class="empty">You haven’t posted anything yet.</p>`}</div><h3 style="margin-bottom:12px">My claims</h3>${C.map(c=>`<div class="card"><div class="row"><b>${esc(byId(c.item)?.title||"Removed item")}</b><span class="chip ${c.status}">${c.status}</span></div><p class="meta">${esc(c.details)}</p></div>`).join("")||`<p class="meta">No claims yet. Open a found item and choose “This is mine”.</p>`}`}
+function gate(msg){$("#app").innerHTML=`<div class="card" style="margin-top:40px;max-width:560px"><h2 style="font-size:28px">Sign in first</h2><p class="meta">${msg}.</p><button class="btn" data-act="in">Sign in</button></div>`}
+function admin(){if(!S.user)return gate("Admin tools need a signed-in admin");
+if(!isAdmin()){$("#app").innerHTML=`<div class="card" style="margin-top:40px;max-width:560px"><h2 style="font-size:28px">Access denied</h2><p class="meta">Only administrators can review claims and change item status. You’re signed in as ${S.user.role}.</p></div>`;return}
+const P=S.claims.filter(c=>c.status==="Pending");
+$("#app").innerHTML=`<h2 style="font-size:34px;margin:34px 0 18px">Admin desk</h2><div class="stats" style="margin-bottom:22px">${ST.map(s=>`<div class="stat"><b>${S.items.filter(i=>i.status===s).length}</b><span>${s}</span></div>`).join("")}</div>
+<div class="card"><h3 style="margin-bottom:8px">Claims to verify (${P.length})</h3><div class="scroll"><table><tr><th>Item</th><th>Claimant</th><th>Proof offered</th><th></th></tr>${P.map(c=>{const i=byId(c.item);return`<tr><td>${esc(i?i.title:"Removed")}<br><small class="meta">Private note: ${esc(i?i.hid||"none":"")}</small></td><td>${esc(c.by)}</td><td>${esc(c.details)}</td><td><div class="row"><button class="btn sm" data-act="ok" data-id="${c.id}">Approve</button><button class="btn ghost sm" data-act="no" data-id="${c.id}">Reject</button></div></td></tr>`}).join("")||`<tr><td colspan="4" class="meta">Nothing waiting.</td></tr>`}</table></div></div>
+<div class="card"><h3 style="margin-bottom:8px">All reports</h3><div class="scroll"><table><tr><th>Item</th><th>Type</th><th>Status</th><th></th></tr>${S.items.map(i=>`<tr><td>${esc(i.title)}${i.flag?` <span class="chip Rejected">Flagged</span>`:""}</td><td>${i.type}</td><td><select data-chg="${i.id}" aria-label="Status">${ST.map(s=>`<option ${s===i.status?"selected":""}>${s}</option>`).join("")}</select></td><td><div class="row">${i.flag?`<button class="btn ghost sm" data-act="unflag" data-id="${i.id}">Restore</button>`:""}<button class="btn bad sm" data-act="del" data-id="${i.id}">Remove</button></div></td></tr>`).join("")}</table></div></div><button class="btn ghost sm" data-act="reset">Reset demo data</button><div style="height:40px"></div>`}
+const words=t=>t.toLowerCase().match(/[a-z]{4,}/g)||[];
+function matches(i){const w=words(i.title);return S.items.filter(j=>j.type!==i.type&&!j.flag&&j.status!=="Returned").map(j=>({j,sc:(j.cat===i.cat?2:0)+(j.area===i.area?1:0)+words(j.title).filter(x=>w.includes(x)).length*2})).filter(x=>x.sc>=3).sort((a,b)=>b.sc-a.sc).slice(0,2)}
+function open(id){const i=byId(id),m=matches(i),mc=S.claims.some(c=>c.item===i.id&&c.by===(S.user&&uname())&&c.status==="Pending");
+$("#dlg").innerHTML=`<div class="dlg"><div class="row"><span class="kind ${i.type}">${i.type==="lost"?"Lost":"Found"}</span><span class="chip ${i.status}">${i.status}</span></div><h2>${esc(i.title)}</h2><p style="margin:0">${esc(i.desc)}</p>
+<div class="facts"><span>Category</span><b>${esc(i.cat)}</b><span>Place</span><b>${esc(i.area)}</b><span>Date</span><b>${fmt(i.date)}</b><span>Handover</span><b>Through the admin desk</b></div>
+${canSee(i)?`<div class="lock"><b>Private detail:</b> ${esc(i.hid||"None given")}</div>`:`<div class="lock">Identifying details are hidden until ownership is verified.</div>`}
+${m.length?`<p class="meta" style="margin:10px 0 0">Possible matches</p>${m.map(x=>`<button class="mt" data-act="open" data-id="${x.j.id}"><span>${esc(x.j.title)} <small>· ${x.j.type} · ${esc(x.j.area)}</small></span><span class="chip">${x.sc>=5?"Strong":"Likely"}</span></button>`).join("")}`:""}
+<ul class="tl">${i.history.map(h=>`<li>${h.s} · ${fmt(h.t)}</li>`).join("")}</ul>
+<div class="row" style="margin-top:18px">${i.type==="found"&&(i.status==="Open"||i.status==="Under Review")?(mc?`<span class="chip Pending">Your claim is pending</span>`:`<button class="btn" data-act="claim" data-id="${i.id}">This is mine</button>`):""}${i.type==="lost"&&i.status==="Open"?`<button class="btn" data-act="found" data-id="${i.id}">I found this</button>`:""}<button class="btn ghost" data-act="flag" data-id="${i.id}">Report listing</button><button class="btn ghost" data-act="close" style="margin-left:auto">Close</button></div></div>`;$("#dlg").showModal()}
+function claimForm(id){$("#dlg").innerHTML=`<div class="dlg f" style="max-width:none"><h2>Prove it’s yours</h2><p class="meta" style="margin:0">Describe something only the owner would know. Avoid sharing serial numbers or passwords.</p><textarea id="cd" rows="4" maxlength="300" placeholder="Marks, contents, where you last used it…" aria-label="Identifying details"></textarea><p class="err" id="ce"></p><div class="row"><button class="btn" data-act="sendclaim" data-id="${id}">Send claim</button><button class="btn ghost" data-act="close">Cancel</button></div></div>`}
+function signin(){$("#dlg").innerHTML=`<div class="dlg f" style="max-width:none"><h2>Sign in</h2><p class="meta" style="margin:0">Demo sign-in with no password. A live campus service would use its own login.</p><label>Name<input id="sn" maxlength="30" autocomplete="name"></label><label>Role<select id="sr"><option>Student</option><option>Staff</option><option>Admin</option></select></label><p class="err" id="se"></p><div class="row"><button class="btn" data-act="go">Sign in</button><button class="btn ghost" data-act="close">Cancel</button></div></div>`;$("#dlg").showModal()}
+const A={nav:b=>{V.view=b.dataset.v;render()},in:signin,close:()=>$("#dlg").close(),
+out:()=>{S.user=null;save();render()},
+go:()=>{const n=$("#sn").value.trim();if(n.length<2)return $("#se").textContent="Enter your name (2 or more letters).";S.user={name:n,role:$("#sr").value};save();$("#dlg").close();toast("Signed in as "+S.user.role);render()},
+open:b=>open(b.dataset.id),
+claim:b=>{if(!S.user){signin();return}claimForm(b.dataset.id)},
+sendclaim:b=>{const d=$("#cd").value.trim();if(d.length<15)return $("#ce").textContent="Add at least 15 characters so the admin can verify you.";const i=byId(b.dataset.id);S.claims.push({id:S.next++,item:i.id,by:uname(),details:d,status:"Pending",t:now()});setSt(i,"Under Review");save();$("#dlg").close();toast("Claim sent. The admin will check it privately.");render()},
+found:b=>{$("#dlg").close();if(!S.user)return signin();V.view="report";chrome();report({type:"found",title:byId(b.dataset.id).title})},
+flag:b=>{const i=byId(b.dataset.id);i.flag=true;save();$("#dlg").close();toast("Thanks. The admin will review this listing.");render()},
+unflag:b=>{byId(b.dataset.id).flag=false;save();admin()},
+del:b=>{const id=+b.dataset.id;S.items=S.items.filter(i=>i.id!==id);S.claims=S.claims.filter(c=>c.item!==id);save();toast("Report removed");admin()},
+ok:b=>{const c=S.claims.find(x=>x.id==b.dataset.id);c.status="Approved";setSt(byId(c.item),"Claimed");save();toast("Claim approved. Arrange handover.");admin()},
+no:b=>{const c=S.claims.find(x=>x.id==b.dataset.id);c.status="Rejected";const i=byId(c.item);if(i&&i.status==="Under Review"&&!S.claims.some(x=>x.item===i.id&&x.status==="Pending"))setSt(i,"Open");save();toast("Claim rejected");admin()},
+reset:()=>{S=seed();save();toast("Demo data restored");V.view="browse";render()},
+submit:()=>{if(!S.user)return signin();const g=id=>$("#"+id).value.trim(),t=g("rt"),x=g("rx"),d=g("rd");
+if(t.length<3)return $("#er").textContent="Add an item name (3 or more letters).";if(x.length<10)return $("#er").textContent="Add a public description of at least 10 characters.";if(!d||d>ago(0))return $("#er").textContent="Choose a valid date, today or earlier.";
+S.items.push({id:S.next++,type:document.querySelector('input[name=ty]:checked').value,title:t,cat:$("#rc").value,area:$("#ra").value,date:d,desc:x,hid:g("rh"),status:"Open",flag:false,owner:S.user.name,history:[{s:"Open",t:now()}]});save();toast("Report posted");V.view="browse";render()}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&A[b.dataset.act])A[b.dataset.act](b)});
+document.addEventListener("input",e=>{if(e.target.closest(".filters"))grid()});
+document.addEventListener("change",e=>{const id=e.target.dataset.chg;if(id){setSt(byId(id),e.target.value);save();toast("Status updated");admin()}});
+render();
+</script></body></html>
